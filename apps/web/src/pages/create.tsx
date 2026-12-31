@@ -29,7 +29,7 @@ export const Create = () => {
         seed: seed !== "" ? seed : undefined,
       })
       setGame(game)
-      navigate(`/games/${game.id}/lobby`)
+      navigate(`/games/${game.id}/lobby`, { viewTransition: true })
       setIsGettingGame(false)
     } catch (error) {
       setErrorMessage((error as Error).message)
@@ -82,7 +82,7 @@ export const Create = () => {
       </div>
 
       <Alert open={isErrorAlertOpen} onClose={setIsErrorAlertOpen}>
-        <AlertTitle>Failed to join the game</AlertTitle>
+        <AlertTitle>Failed to create the game</AlertTitle>
         <AlertDescription>{errorMessage}</AlertDescription>
         <AlertActions>
           <Button onClick={() => setIsErrorAlertOpen(false)}>Okay</Button>

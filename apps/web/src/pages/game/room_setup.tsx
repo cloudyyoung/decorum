@@ -24,7 +24,7 @@ const OBJECT_IMAGES: { [key: string]: string } = {
 
 export const RoomSetup = ({ name, room }: RoomSetupProps) => {
   const { wall_color, lamp, curio, wall_hanging } = room
-  const wallColor = wall_color ? COLORS[wall_color] : undefined
+  const wallColor = COLORS[wall_color]
   const lampImage = lamp ? OBJECT_IMAGES[lamp] : ASSETS.EmptyLamp
   const curioImage = curio ? OBJECT_IMAGES[curio] : ASSETS.EmptyCurio
   const wallHangingImage = wall_hanging ? OBJECT_IMAGES[wall_hanging] : ASSETS.EmptyWallHanging

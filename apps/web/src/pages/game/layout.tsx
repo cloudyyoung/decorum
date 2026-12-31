@@ -1,7 +1,6 @@
-import { useContext, useEffect, useState } from "react"
+import { useContext } from "react"
 import Tab, { TabOption } from "./tab"
-import { Outlet, useLocation, useNavigate, useParams } from "react-router-dom"
-import { useEffectOnce } from "react-use"
+import { Navigate, Outlet, useLocation, useNavigate, useParams } from "react-router-dom"
 import GameContext from "../../context/game_context"
 
 export const GameLayout = () => {
@@ -9,39 +8,19 @@ export const GameLayout = () => {
   const navigate = useNavigate()
   const { game, player } = useContext(GameContext)
   const { gameId } = useParams()
-  const [tab, setTab] = useState<TabOption>("setup")
 
-  useEffectOnce(() => {
-    if (!game || !player) {
-      navigate(`/games/${gameId}/lobby`, { replace: true })
-      return
-    } else if (!gameId) {
-      navigate("/join", { replace: true })
-      return
-    }
-
-    const currentPath = location.pathname.split("/").pop()
-    if (currentPath && currentPath in ["setup", "conditions"]) {
-      setTab(currentPath as TabOption)
-    }
-  })
-
-  useEffect(() => {
-    navigate(`/games/${gameId}/${tab}`, { replace: true })
-  }, [tab, navigate, gameId])
-
-  if (!gameId) {
-    navigate("/join", { replace: true })
-    return
-  } else if (!player || !game) {
-    navigate(`/games/${gameId}/lobby`, { replace: true })
-    return
+  if (!player || !game) {
+    return <Navigate to={`/games/${gameId}/lobby`} replace />
   }
+
+  const tab: TabOption = location.pathname.endsWith("/conditions") ? "conditions" : "setup"
+  const setTab = (tab: TabOption) =>
+    navigate(`/games/${gameId}/${tab}`, { replace: true, viewTransition: true })
 
   return (
     <>
       <section className="">
-        <div className="flex justify-center sticky top-0">
+        <div className="game-tabs flex justify-center sticky top-0">
           <Tab tab={tab} setTab={setTab} />
         </div>
 

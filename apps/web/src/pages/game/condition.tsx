@@ -1,4 +1,4 @@
-import { ReactNode } from "react"
+import { Fragment, ReactNode } from "react"
 
 import { COLORS } from "../../constants"
 import { ASSETS } from "../../assets"
@@ -36,10 +36,10 @@ const decorateCondition = (condition: string) => {
         const matchedKeyword = remainingText.substring(0, keyword.length);
         const decoration = KEYWORD_DECORATIONS[keyword];
         parts.push(
-          <>
+          <Fragment key={parts.length}>
             <span className="font-bold">{matchedKeyword} </span>
             <span>{decoration}</span>
-          </>
+          </Fragment>
         );
         remainingText = remainingText.substring(keyword.length);
         found = true;
@@ -51,7 +51,7 @@ const decorateCondition = (condition: string) => {
       if (remainingText.toLowerCase().startsWith(color)) {
         const colorHex = COLORS[color]
         parts.push(
-          <span className="font-bold" style={{ color: colorHex }}>{color}</span>
+          <span key={parts.length} className="font-bold" style={{ color: colorHex }}>{color}</span>
         );
         remainingText = remainingText.substring(color.length);
         found = true;

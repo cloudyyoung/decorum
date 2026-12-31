@@ -14,7 +14,7 @@ export const Home = () => {
         </div>
       </div>
 
-      <section className="flex items-center jusityf-center h-screen p-4">
+      <section className="flex items-center justify-center h-screen p-4">
         <div className="w-full">
           <Heading>Décorum-Gen</Heading>
           <Subheading className="font-serif text-xs">An unofficial scenarios generator for the board game.</Subheading>

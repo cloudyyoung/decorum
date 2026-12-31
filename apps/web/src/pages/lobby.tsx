@@ -13,6 +13,7 @@ import { useEffectOnce } from "react-use";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import GameContext from "../context/game_context";
 import { DescriptionDetails, DescriptionList, DescriptionTerm } from "../components/description-list";
+import { Alert, AlertActions, AlertDescription, AlertTitle } from "../components/alert";
 import { trpc, type PlayerId } from "../trpc";
 
 const PLAYER_IMAGES = [P1, P2, P3, P4]
@@ -60,6 +61,14 @@ export const Lobby = () => {
   const [selectedPlayer, setSelectedPlayer] = useState<number | undefined>(undefined)
   const { game, setGame, setPlayer } = useContext(GameContext)
 
+  const [errorMessage, setErrorMessage] = useState<string>("")
+  const [isErrorAlertOpen, setIsErrorAlertOpen] = useState<boolean>(false)
+
+  const showError = (error: unknown) => {
+    setErrorMessage((error as Error).message)
+    setIsErrorAlertOpen(true)
+  }
+
   const { state } = location;
 
   useEffectOnce(() => {
@@ -71,18 +80,37 @@ export const Lobby = () => {
       const fetch = async () => {
         setGame(await trpc.games.get.query({ gameId: gameId! }))
       }
-      fetch()
+      fetch().catch(showError)
     }
   })
 
+  const onCloseError = () => {
+    setIsErrorAlertOpen(false)
+    if (!game) navigate("/join", { replace: true, viewTransition: true })
+  }
+
+  const errorAlert = (
+    <Alert open={isErrorAlertOpen} onClose={onCloseError}>
+      <AlertTitle>Failed to join the game</AlertTitle>
+      <AlertDescription>{errorMessage}</AlertDescription>
+      <AlertActions>
+        <Button onClick={onCloseError}>Okay</Button>
+      </AlertActions>
+    </Alert>
+  )
+
   if (!game) {
-    return null
+    return errorAlert
   }
 
   const onEnterGame = async () => {
     const playerId = `p${selectedPlayer}` as PlayerId
-    setPlayer(await trpc.games.getPlayer.query({ gameId: game.id, playerId }))
-    navigate(`/games/${game.id}/setup`)
+    try {
+      setPlayer(await trpc.games.getPlayer.query({ gameId: game.id, playerId }))
+      navigate(`/games/${game.id}/setup`, { viewTransition: true })
+    } catch (error) {
+      showError(error)
+    }
   }
 
   return (
@@ -128,6 +156,8 @@ export const Lobby = () => {
           </Button>
         </div>
       </div>
+
+      {errorAlert}
     </>
   )
 }

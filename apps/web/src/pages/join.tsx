@@ -20,7 +20,7 @@ const Join = () => {
     try {
       setIsGettingGame(true)
       setGame(await trpc.games.get.query({ gameId }))
-      navigate(`/games/${gameId}/lobby`)
+      navigate(`/games/${gameId}/lobby`, { viewTransition: true })
       setIsGettingGame(false)
     } catch (error) {
       setErrorMessage((error as Error).message)
@@ -31,7 +31,7 @@ const Join = () => {
 
   return (
     <>
-      <section className="flex items-center jusityf-center h-screen p-4">
+      <section className="flex items-center justify-center h-screen p-4">
         <div className="w-full">
           <Heading>Join a game</Heading>
           <Subheading>Enter the Game ID to join</Subheading>
