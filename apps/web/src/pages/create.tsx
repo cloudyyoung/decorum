@@ -1,5 +1,4 @@
 import { useContext, useState } from "react"
-import axios, { AxiosError } from "axios"
 import { HomeModernIcon } from "@heroicons/react/24/outline"
 import { Button } from "../components/button"
 import { Field, Label } from "../components/fieldset"
@@ -9,6 +8,7 @@ import GameContext from "../context/game_context"
 import { useNavigate } from "react-router-dom"
 import { Alert, AlertActions, AlertDescription, AlertTitle } from "../components/alert"
 import { Input } from "../components/input"
+import { trpc } from "../trpc"
 
 export const Create = () => {
   const [numberOfPlayers, setNumberOfPlayers] = useState<2 | 3 | 4>(2)
@@ -23,18 +23,16 @@ export const Create = () => {
   const onCreateGame = async () => {
     try {
       setIsGettingGame(true)
-      const response = await axios.post("/games", {
+      const game = await trpc.games.create.mutate({
         num_of_players: numberOfPlayers,
         total_difficulty_points: scenarioDifficulty,
         seed: seed !== "" ? seed : undefined,
       })
-      setGame(response.data)
-      navigate(`/games/${response.data.id}/lobby`)
+      setGame(game)
+      navigate(`/games/${game.id}/lobby`)
       setIsGettingGame(false)
     } catch (error) {
-      const axiosError = error as AxiosError
-      const errorMessage = (axiosError.response?.data as { detail: string })?.detail || axiosError.message
-      setErrorMessage(errorMessage)
+      setErrorMessage((error as Error).message)
       setIsErrorAlertOpen(true)
       setIsGettingGame(false)
     }

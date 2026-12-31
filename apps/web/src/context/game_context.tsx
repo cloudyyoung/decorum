@@ -1,6 +1,5 @@
 import { createContext, useState, ReactNode } from "react"
-import { Game } from "../types/game"
-import { Player } from "../types/player"
+import type { Game, Player } from "../trpc"
 
 export interface GameContextType {
   game: Game | undefined

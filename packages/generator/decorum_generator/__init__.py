@@ -1,1 +1,0 @@
-from decorum_generator.models import ScenarioGenerator

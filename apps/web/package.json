@@ -1,5 +1,5 @@
 {
-  "name": "decorum",
+  "name": "@decorum/web",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,12 +7,13 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "typecheck": "tsc -b"
   },
   "dependencies": {
     "@headlessui/react": "^2.1.9",
     "@heroicons/react": "^2.1.5",
-    "axios": "^1.7.7",
+    "@trpc/client": "^11.0.0",
     "clsx": "^2.1.1",
     "dotenv": "^16.4.5",
     "framer-motion": "^11.11.1",
@@ -22,7 +23,9 @@
     "react-use": "^17.5.1"
   },
   "devDependencies": {
+    "@decorum/server": "*",
     "@eslint/js": "^9.11.1",
+    "@trpc/server": "^11.0.0",
     "@types/node": "^22.7.4",
     "@types/react": "^18.3.10",
     "@types/react-dom": "^18.3.0",

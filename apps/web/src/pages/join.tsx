@@ -1,4 +1,3 @@
-import axios, { AxiosError } from "axios"
 import { useContext, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { Heading, Subheading } from "../components/heading"
@@ -7,6 +6,7 @@ import { Button } from "../components/button"
 import { ArrowUpRightIcon } from "@heroicons/react/24/outline"
 import GameContext from "../context/game_context"
 import { Alert, AlertActions, AlertDescription, AlertTitle } from "../components/alert"
+import { trpc } from "../trpc"
 
 const Join = () => {
   const navigate = useNavigate()
@@ -19,14 +19,11 @@ const Join = () => {
   const onEnterGame = async () => {
     try {
       setIsGettingGame(true)
-      const response = await axios.get(`/games/${gameId}`)
-      setGame(response.data)
+      setGame(await trpc.games.get.query({ gameId }))
       navigate(`/games/${gameId}/lobby`)
       setIsGettingGame(false)
     } catch (error) {
-      const axiosError = error as AxiosError
-      const errorMessage = (axiosError.response?.data as { detail: string })?.detail || axiosError.message
-      setErrorMessage(errorMessage)
+      setErrorMessage((error as Error).message)
       setIsErrorAlertOpen(true)
       setIsGettingGame(false)
     }

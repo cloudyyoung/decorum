@@ -1,0 +1,73 @@
+import { expect, test } from "vitest";
+import type { ConditionGroup } from "../src/condition";
+import { House, type RoomContents } from "../src/house";
+import { OBJECTS, objectName, type Color } from "../src/objects";
+import { RULES } from "../src/rules";
+import { allTheSame } from "../src/rules/all-the-same";
+import { containsObjects } from "../src/rules/contains-objects";
+import { identicalFeatures } from "../src/rules/identical-features";
+import { wallColorMatchesObjects } from "../src/rules/wall-color-matches-objects";
+
+const room = (wallColor: Color, ...names: string[]): RoomContents => {
+  const find = (type: string) =>
+    OBJECTS.find((object) => object.type === type && names.includes(objectName(object))) ?? null;
+  return {
+    wallColor,
+    lamp: find("lamp"),
+    curio: find("curio"),
+    wallHanging: find("wall hanging"),
+  };
+};
+
+const flatten = (group: ConditionGroup): Record<string, number> =>
+  Object.assign(
+    {},
+    ...group.members.map((member) =>
+      "condition" in member ? { [member.condition]: member.difficulty_points } : flatten(member),
+    ),
+  );
+
+const house = House.from({
+  bedroom: room("red", "red retro lamp", "red unusual curio", "red modern wall hanging"),
+  bathroom: room("blue", "blue modern lamp", "green modern curio"),
+  livingRoom: room("blue", "blue modern lamp", "green modern curio"),
+  kitchen: room("yellow"),
+});
+
+test("a room with a single color", () => {
+  expect(flatten(allTheSame(house))).toEqual({
+    "Objects in the Bedroom must all have the same color.": 4,
+    "Everything in the Bedroom must all have the same color (objects and wall color).": 5,
+    "Objects in the Bathroom must all have the same style.": 3,
+    "Objects in the Living Room must all have the same style.": 3,
+    "Everything in the Kitchen must all have the same color (objects and wall color).": 2,
+  });
+});
+
+test("objects in an area", () => {
+  const conditions = flatten(containsObjects(house));
+  expect(conditions["The left side must contain exactly 4 modern objects."]).toBe(2);
+  expect(conditions["The Bathroom must contain at least 1 blue lamp."]).toBe(2);
+  expect(conditions["The Bedroom must contain a red retro lamp."]).toBe(1);
+  expect(Object.keys(conditions).filter((text) => text.startsWith("The Kitchen"))).toEqual([]);
+});
+
+test("identical rooms", () => {
+  expect(Object.values(flatten(identicalFeatures(house)))).toEqual([5, 6]);
+});
+
+test("wall colors are only compared across rooms painted the same", () => {
+  const conditions = flatten(wallColorMatchesObjects(house));
+  expect(conditions).toHaveProperty([
+    "The wall colors of the left side must match the color of one of the objects in the rooms.",
+  ]);
+  expect(Object.keys(conditions).filter((text) => text.includes("upstairs"))).toEqual([]);
+});
+
+test("every condition is worth a whole number of points", () => {
+  for (const rule of RULES) {
+    for (const points of Object.values(flatten(rule(house)))) {
+      expect(Number.isInteger(points) && points >= 0).toBe(true);
+    }
+  }
+});

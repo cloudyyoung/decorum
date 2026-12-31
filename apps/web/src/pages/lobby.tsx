@@ -10,10 +10,10 @@ import P4 from "/src/assets/objects/DEC-Player-4.png"
 import { Heading, Subheading } from "../components/heading";
 import { Button } from "../components/button";
 import { useEffectOnce } from "react-use";
-import axios from "axios";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import GameContext from "../context/game_context";
 import { DescriptionDetails, DescriptionList, DescriptionTerm } from "../components/description-list";
+import { trpc, type PlayerId } from "../trpc";
 
 const PLAYER_IMAGES = [P1, P2, P3, P4]
 
@@ -69,8 +69,7 @@ export const Lobby = () => {
       setGame(state)
     } else {
       const fetch = async () => {
-        const response = await axios.get(`/games/${gameId}`)
-        setGame(response.data)
+        setGame(await trpc.games.get.query({ gameId: gameId! }))
       }
       fetch()
     }
@@ -81,8 +80,8 @@ export const Lobby = () => {
   }
 
   const onEnterGame = async () => {
-    const response = await axios.get(`/games/${game.id}/p${selectedPlayer}`)
-    setPlayer(response.data)
+    const playerId = `p${selectedPlayer}` as PlayerId
+    setPlayer(await trpc.games.getPlayer.query({ gameId: game.id, playerId }))
     navigate(`/games/${game.id}/setup`)
   }
 

@@ -1,0 +1,23 @@
+{
+  "name": "decorum",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web \"npm run dev -w @decorum/server\" \"npm run dev -w @decorum/web\"",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "start": "npm run start -w @decorum/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

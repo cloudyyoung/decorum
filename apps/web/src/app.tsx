@@ -3,7 +3,6 @@ import {
   Navigate,
   RouterProvider
 } from "react-router-dom";
-import axios from "axios";
 
 import Home from "./pages/home";
 import Create from "./pages/create";
@@ -29,12 +28,6 @@ const router = createBrowserRouter([
     ]
   },
 ]);
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
-
-axios.defaults.baseURL = API_BASE_URL;
-axios.defaults.headers.post["Content-Type"] = "application/json";
-
 
 export const App = () => {
   const setVh = () => {
