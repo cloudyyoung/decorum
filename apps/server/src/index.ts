@@ -9,6 +9,8 @@ const { MONGO_DB_URI, PORT = "8000" } = process.env;
 if (!MONGO_DB_URI) throw new Error("MONGO_DB_URI is not set");
 
 const mongo = new MongoClient(MONGO_DB_URI, { serverApi: ServerApiVersion.v1 });
+// A client whose first connection fails never recovers, so exit and let the host restart the server.
+await mongo.connect();
 const games = createMongoGameStore(mongo.db("decorum").collection("games"));
 
 const handleTrpc = createHTTPHandler({
