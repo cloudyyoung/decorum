@@ -17,7 +17,7 @@ export const identicalFeatures = (house: House) => {
 
   if (group.members.length > 0) {
     group.add(
-      "The features in any of two rooms in the house must be identical (same objects and wall color).",
+      "At least two rooms in the house must have identical features (same objects and wall color).",
       6,
     );
   }

@@ -17,10 +17,12 @@ const addWallColorMatches = (conditions: FullConditionGroup, area: Room | RoomGr
   const s = isRoom ? "" : "s";
   const prefix = `The wall color${s} of the ${area.name} must match the color of`;
 
-  const matching = area.getObjects({ color: wallColor ?? undefined });
+  const matching = area.getObjects({ color: wallColor });
+  if (matching.length === 0) return;
+
   if (matching.length === area.countObjects()) {
     conditions.add(`${prefix} all the objects in the room${s}.`, 4);
-  } else if (matching.length > 0) {
+  } else {
     conditions.add(`${prefix} one of the objects in the room${s}.`, 3);
   }
 

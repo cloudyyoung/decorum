@@ -7,7 +7,7 @@ export const emptySlots = (house: House) => {
   const count = house.countEmptySlots();
   if (count > 0) {
     for (const quantifier of QUANTIFIERS) {
-      group.add(`The house must contain ${quantifier} ${count} empty slots.`, 2);
+      group.add(`The house must contain ${quantifier} ${count} empty ${count === 1 ? "slot" : "slots"}.`, 2);
     }
   }
   return group;

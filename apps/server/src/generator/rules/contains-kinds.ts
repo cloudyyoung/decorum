@@ -34,7 +34,7 @@ const addColors = (conditions: FullConditionGroup, house: House) => {
   if (min > 2) {
     limits.add(`The house must contain at least ${min} ${describeObjects(min)} of each color.`, 3);
   } else if (min > 0) {
-    limits.add(`The house must contain each color ${numberToTimes(min)}.`, 3);
+    limits.add(`The house must contain each color at least ${numberToTimes(min)}.`, 3);
   }
   if (max > 0) {
     limits.add(`The house must contain at most ${max} ${describeObjects(max)} of each color.`, 3);

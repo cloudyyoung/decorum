@@ -11,7 +11,7 @@ import {
 import type { Random } from "./random";
 
 export interface RoomContents {
-  wallColor: Color | null;
+  wallColor: Color;
   lamp: DecorObject | null;
   curio: DecorObject | null;
   wallHanging: DecorObject | null;
@@ -19,7 +19,7 @@ export interface RoomContents {
 
 /** JSON form of a room, as stored in the database and sent to the web app. */
 export interface RoomSnapshot {
-  wall_color: Color | null;
+  wall_color: Color;
   lamp: string | null;
   curio: string | null;
   wall_hanging: string | null;
@@ -32,8 +32,7 @@ export interface HouseSnapshot {
   kitchen: RoomSnapshot;
 }
 
-/** Three object slots plus the wall color. */
-const SLOTS_PER_ROOM = 4;
+const OBJECT_SLOTS_PER_ROOM = 3;
 
 export class Room {
   constructor(
@@ -70,12 +69,12 @@ export class Room {
   }
 
   countEmptySlots(): number {
-    return SLOTS_PER_ROOM - this.countObjects() - (this.wallColor ? 1 : 0);
+    return OBJECT_SLOTS_PER_ROOM - this.countObjects();
   }
 
-  /** True only when the room has no objects and no wall color. */
+  /** Every room is painted, so a room is empty when it has no objects. */
   isEmpty(): boolean {
-    return this.countEmptySlots() === SLOTS_PER_ROOM;
+    return this.countObjects() === 0;
   }
 
   hasSameContentsAs(other: Room): boolean {

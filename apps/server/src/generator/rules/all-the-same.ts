@@ -25,10 +25,10 @@ export const allTheSame = (house: House) => {
     if (sameStyle) {
       group.add(`Objects in the ${room.name} must all have the same style.`, 1 + objects.length);
     }
-    if (allEqual([...colors, room.wallColor])) {
+    if (objects.length > 0 && allEqual([...colors, room.wallColor])) {
       group.add(
         `Everything in the ${room.name} must all have the same color (objects and wall color).`,
-        1 + objects.length + (room.wallColor ? 1 : 0),
+        2 + objects.length,
       );
     }
   }

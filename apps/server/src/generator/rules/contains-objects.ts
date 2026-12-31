@@ -1,16 +1,24 @@
 import { FullConditionGroup } from "../condition";
 import type { House, Room, RoomGroup } from "../house";
-import { COLORS, OBJECT_TYPES, STYLES, type ObjectFilter } from "../objects";
-import { describeObjects, QUANTIFIERS } from "../text";
+import {
+  COLORS,
+  matchesFilter,
+  OBJECT_TYPES,
+  OBJECTS,
+  STYLES,
+  type ObjectFilter,
+} from "../objects";
+import { describeObjects, describeOneObject, QUANTIFIERS } from "../text";
 
 const CONDITIONS_PER_AREA = 10;
 
-/** Every way to describe objects by color, style and/or type. */
+/** Every way to describe existing objects by color, style and/or type. */
 const FILTERS: readonly ObjectFilter[] = [undefined, ...COLORS].flatMap((color) =>
   [undefined, ...STYLES].flatMap((style) =>
     [undefined, ...OBJECT_TYPES]
       .filter((type) => color || style || type)
-      .map((type) => ({ color, style, type })),
+      .map((type) => ({ color, style, type }))
+      .filter((filter) => OBJECTS.some((object) => matchesFilter(object, filter))),
   ),
 );
 
@@ -26,13 +34,17 @@ export const containsObjects = (house: House) => {
 
 const addContains = (group: FullConditionGroup, area: Room | RoomGroup, filter: ObjectFilter) => {
   const quantity = area.countObjects(filter);
-  if (quantity === 0) return;
-
   const objects = describeObjects(quantity, filter);
   const specificity = Object.values(filter).filter(Boolean).length;
 
+  if (quantity === 0) {
+    // Ruling out a whole color, style or type says more than ruling out one object.
+    group.add(`The ${area.name} must not contain any ${objects}.`, specificity === 1 ? 2 : 1);
+    return;
+  }
+
   if (specificity === 3) {
-    group.add(`The ${area.name} must contain a ${objects}.`, 1);
+    group.add(`The ${area.name} must contain ${describeOneObject(filter)}.`, 1);
     return;
   }
 

@@ -1,7 +1,7 @@
 import { FullConditionGroup } from "../condition";
 import { House, type RoomGroup } from "../house";
 import { COLORS, OBJECT_TYPES, STYLES, type Color, type ObjectFilter } from "../objects";
-import { describeObjects, numberToTimes } from "../text";
+import { describeObjects, describeOneObject, numberToTimes } from "../text";
 
 /** Features shared by every room of the house, or by every room of a room group. */
 export const commonFeatures = (house: House) => {
@@ -30,13 +30,12 @@ const addCommonObjects = (
   const quantity = group.countCommonObjects(filter);
   if (quantity === 0) return;
 
-  const objects = describeObjects(quantity, filter);
   if (quantity === 1 && filter.type) {
-    conditions.add(`${subject} must contain a ${objects}.`, 1);
+    conditions.add(`${subject} must contain ${describeOneObject(filter)}.`, 1);
   } else if (quantity === 3) {
-    conditions.add(`${subject} must contain no empty slot.`, 1);
+    conditions.add(`${subject} must not contain any empty slots.`, 1);
   } else {
-    conditions.add(`${subject} must contain at least ${quantity} ${objects}.`, 3);
+    conditions.add(`${subject} must contain at least ${quantity} ${describeObjects(quantity, filter)}.`, 3);
   }
 };
 
