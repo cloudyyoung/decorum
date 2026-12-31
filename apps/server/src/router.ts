@@ -1,5 +1,5 @@
 import { randomInt } from "node:crypto";
-import { generateScenario } from "@decorum/generator";
+import { generateScenario } from "./generator";
 import { initTRPC, TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { PLAYER_IDS, type GameDocument, type GameStore } from "./game-store";

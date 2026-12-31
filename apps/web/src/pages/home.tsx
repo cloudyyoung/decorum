@@ -37,7 +37,7 @@ export const Home = () => {
           Disclaimer: This is not associated with the original board game, Floodgate Games, or any of its affiliates.
           Assets from the original game are used for educational purposes only, and all rights are reserved to the original creators.
           No commercial use is intended.
-          This is open-source on GitHub and can be found at <a className="underline" href="https://github.com/cloudyyoung/decorum-web" target="_blank" rel="noreferrer">cloudyyoung/decorum-web</a>.
+          This is open-source on GitHub and can be found at <a className="underline" href="https://github.com/cloudyyoung/decorum" target="_blank" rel="noreferrer">cloudyyoung/decorum</a>.
           Please don't sue, and enjoy!
         </p>
       </div>

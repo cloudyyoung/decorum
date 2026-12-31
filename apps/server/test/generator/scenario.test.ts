@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { generateScenario, pickForPlayer } from "../src/scenario";
+import { generateScenario, pickForPlayer } from "../../src/generator/scenario";
 
 const total = (conditions: { difficulty_points: number }[]) =>
   conditions.reduce((sum, { difficulty_points }) => sum + difficulty_points, 0);

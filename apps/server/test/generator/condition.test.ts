@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
-import { FullConditionGroup, SingleConditionGroup } from "../src/condition";
-import { Random } from "../src/random";
+import { FullConditionGroup, SingleConditionGroup } from "../../src/generator/condition";
+import { Random } from "../../src/generator/random";
 
 const random = new Random("test");
 const texts = (group: FullConditionGroup | SingleConditionGroup) =>

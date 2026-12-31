@@ -1,4 +1,4 @@
-import type { Condition, HouseSnapshot } from "@decorum/generator";
+import type { Condition, HouseSnapshot } from "./generator";
 import { ObjectId, type Collection } from "mongodb";
 
 export const PLAYER_IDS = ["p1", "p2", "p3", "p4"] as const;

@@ -9,7 +9,7 @@ Visit: [Décorum-Gen](https://decorum.cloudyyoung.com/)
 | --- | --- |
 | `apps/web` | React web app (Vite, Tailwind) |
 | `apps/server` | Node.js API (tRPC, MongoDB) |
-| `packages/generator` | Scenario generator: builds a random house, then describes it as conditions |
+| `apps/server/src/generator` | Scenario generator: builds a random house, then describes it as conditions |
 
 The web app calls the server through a typed tRPC client, so changing a procedure in
 `apps/server/src/router.ts` shows up as a type error in the web app.

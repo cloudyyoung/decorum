@@ -1,12 +1,12 @@
 import { expect, test } from "vitest";
-import type { ConditionGroup } from "../src/condition";
-import { House, type RoomContents } from "../src/house";
-import { OBJECTS, objectName, type Color } from "../src/objects";
-import { RULES } from "../src/rules";
-import { allTheSame } from "../src/rules/all-the-same";
-import { containsObjects } from "../src/rules/contains-objects";
-import { identicalFeatures } from "../src/rules/identical-features";
-import { wallColorMatchesObjects } from "../src/rules/wall-color-matches-objects";
+import type { ConditionGroup } from "../../src/generator/condition";
+import { House, type RoomContents } from "../../src/generator/house";
+import { OBJECTS, objectName, type Color } from "../../src/generator/objects";
+import { RULES } from "../../src/generator/rules";
+import { allTheSame } from "../../src/generator/rules/all-the-same";
+import { containsObjects } from "../../src/generator/rules/contains-objects";
+import { identicalFeatures } from "../../src/generator/rules/identical-features";
+import { wallColorMatchesObjects } from "../../src/generator/rules/wall-color-matches-objects";
 
 const room = (wallColor: Color, ...names: string[]): RoomContents => {
   const find = (type: string) =>
