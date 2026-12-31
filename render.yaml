@@ -1,0 +1,31 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: decorum-server
+    runtime: node
+    plan: free
+    region: oregon
+    # --include=dev because the build tools are dev dependencies.
+    buildCommand: npm ci --include=dev && npm run build -w @decorum/server
+    startCommand: npm start
+    healthCheckPath: /
+    domains:
+      - decorum-api.cloudyyoung.com
+    envVars:
+      - key: MONGO_DB_URI
+        sync: false
+
+  - type: web
+    name: decorum-web
+    runtime: static
+    buildCommand: npm ci --include=dev && npm run build -w @decorum/web
+    staticPublishPath: apps/web/dist
+    domains:
+      - decorum.cloudyyoung.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://decorum-server.onrender.com

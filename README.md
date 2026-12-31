@@ -35,10 +35,9 @@ The web app runs on http://localhost:5173 and forwards `/trpc` to the server on 
 
 ## Deployment
 
-- **Server:** `npm ci && npm run build -w @decorum/server`, then `npm start`. Set `MONGO_DB_URI`, and
-  `PORT` if it isn't 8000. `GET /` responds to health checks.
-- **Web:** `npm ci && npm run build -w @decorum/web`, then serve `apps/web/dist` with every path falling
-  back to `index.html`. Set `VITE_API_BASE_URL` to the server's URL when building.
+Hosted on [Render](https://render.com) from `render.yaml`: `decorum-server` is a web service and
+`decorum-web` a static site. Pushing to `main` deploys both. `MONGO_DB_URI` is set in the Render
+dashboard.
 
 ## Rulebook
 
