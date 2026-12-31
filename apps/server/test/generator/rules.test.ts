@@ -64,6 +64,23 @@ test("wall colors are only compared across rooms painted the same", () => {
   expect(Object.keys(conditions).filter((text) => text.includes("upstairs"))).toEqual([]);
 });
 
+test("a wall color only matches a type of object when all of them match", () => {
+  const conditions = flatten(
+    wallColorMatchesObjects(
+      House.from({
+        bedroom: room("blue", "red retro lamp", "blue antique curio"),
+        bathroom: room("blue", "blue modern lamp", "blue antique curio"),
+        livingRoom: room("green"),
+        kitchen: room("yellow"),
+      }),
+    ),
+  );
+  const claim = (type: string) =>
+    `The wall colors of the upstairs must match the color of the ${type}s in the rooms.`;
+  expect(conditions).not.toHaveProperty([claim("lamp")]);
+  expect(conditions).toHaveProperty([claim("curio")]);
+});
+
 test("every condition is worth a whole number of points", () => {
   for (const rule of RULES) {
     for (const points of Object.values(flatten(rule(house)))) {

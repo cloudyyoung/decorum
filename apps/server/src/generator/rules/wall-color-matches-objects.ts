@@ -25,9 +25,11 @@ const addWallColorMatches = (conditions: FullConditionGroup, area: Room | RoomGr
   }
 
   for (const { type, style } of matching) {
-    conditions
-      .addGroup(new SingleConditionGroup())
-      .add(`${prefix} the ${describeObjects(2, { type })} in the room${s}.`, 3)
-      .add(`${prefix} one of the ${describeObjects(2, { style })} in the room${s}.`, 4);
+    const group = conditions.addGroup(new SingleConditionGroup());
+    // A room group can hold several objects of a type, and this claims all of them match.
+    if (area.getObjects({ type }).every((object) => object.color === wallColor)) {
+      group.add(`${prefix} the ${describeObjects(2, { type })} in the room${s}.`, 3);
+    }
+    group.add(`${prefix} one of the ${describeObjects(2, { style })} in the room${s}.`, 4);
   }
 };
