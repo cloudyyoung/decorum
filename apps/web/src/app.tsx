@@ -12,6 +12,7 @@ import HouseSetup from "./pages/game/house_setup";
 import Conditions from "./pages/game/conditions";
 import GameLayout from "./pages/game/layout";
 import { GameContextProvider } from "./context/game_context";
+import { setTransitionDirection } from "./page_transition";
 
 const router = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -28,6 +29,14 @@ const router = createBrowserRouter([
     ]
   },
 ]);
+
+let previousPathname = router.state.location.pathname;
+router.subscribe(({ location }) => {
+  if (location.pathname !== previousPathname) {
+    setTransitionDirection(previousPathname, location.pathname);
+    previousPathname = location.pathname;
+  }
+});
 
 export const App = () => {
   const setVh = () => {

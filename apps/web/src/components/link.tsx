@@ -16,7 +16,7 @@ export const Link = forwardRef(function Link(
 ) {
   return (
     <Headless.DataInteractive>
-      <RouterLink {...props} to={props.href || props.to} ref={ref} />
+      <RouterLink viewTransition {...props} to={props.href || props.to} ref={ref} />
     </Headless.DataInteractive>
   )
 })
